@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  /* Florist/Plant Shop palette */
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+
+  --color-pink-50: #fdf2f8;
+  --color-pink-100: #fce7f3;
+  --color-pink-200: #fbcfe8;
+  --color-pink-300: #f9a8d4;
+  --color-pink-400: #f472b6;
+  --color-pink-500: #ec4899;
+  --color-pink-600: #db2777;
+  --color-pink-700: #be185d;
+
+  --color-cream: #fefcf3;
+  --color-cream-dark: #fdf6e3;
+  --color-sand: #f5f0e1;
+  --color-terracotta: #c67b5c;
+  --color-olive: #6b7b3c;
+  --color-warm-white: #fafaf7;
+  --color-warm-gray-50: #f9f7f4;
+  --color-warm-gray-100: #f0ece5;
+  --color-warm-gray-200: #e2ddd3;
+  --color-warm-gray-300: #c9c2b5;
+  --color-warm-gray-400: #a69e8e;
+  --color-warm-gray-500: #8a8274;
+  --color-warm-gray-600: #6b6357;
+  --color-warm-gray-700: #4a443b;
+  --color-warm-gray-800: #2d2922;
+  --color-warm-gray-900: #1a1714;
+
+  /* Fonts */
+  --font-heading: "Amatic SC", cursive;
+  --font-body: "Cabin", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--color-warm-gray-800);
+    background-color: var(--color-cream);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: var(--color-pink-200);
+    color: var(--color-warm-gray-900);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .organic-blob {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+
+  .organic-blob-2 {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+
+  .organic-blob-3 {
+    border-radius: 50% 50% 20% 80% / 25% 75% 50% 50%;
+  }
+}
+
+/* Grain texture overlay */
+.grain-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
